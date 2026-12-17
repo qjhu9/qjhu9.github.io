@@ -1,74 +1,170 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>胡清鉴的个人简历</title>
-    <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; background-color: #f9f9f9; }
-        header { text-align: center; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 2px solid #0056b3; }
-        .avatar { width: 120px; height: 120px; background-color: #0056b3; color: white; font-size: 48px; display: flex; align-items: center; justify-content: center; border-radius: 50%; margin: 0 auto 15px; }
-        h1 { margin: 0; color: #0056b3; }
-        .contact { color: #666; font-size: 14px; }
-        section { background: white; padding: 20px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
-        h2 { color: #0056b3; border-left: 4px solid #0056b3; padding-left: 10px; margin-top: 0; }
-        .item { margin-bottom: 15px; }
-        .item-title { font-weight: bold; font-size: 18px; }
-        .item-meta { color: #888; font-size: 14px; margin-bottom: 5px; }
-        .skills span { display: inline-block; background: #e0eafc; color: #0056b3; padding: 5px 10px; border-radius: 15px; margin: 5px 5px 5px 0; font-size: 14px; }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我的个人主页</title>
+  <style>
+    /* === 样式区域 (小白无需修改，保持原样即可) === */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Georgia, "Times New Roman", "PingFang SC", "Microsoft YaHei", serif;
+      color: #333;
+      background-color: #fcfcfc;
+      line-height: 1.6;
+      width: 100%;
+      max-width: 850px;
+      margin: 0 auto;
+      padding: 0 20px 40px;
+    }
+    /* 顶部横幅 */
+    .site-banner {
+      min-height: 180px;
+      display: flex;
+      align-items: flex-end;
+      /* 默认使用优雅的蓝灰渐变背景。如果你有图片，可以把下面这行改成: background: url('你的图片链接') center/cover; */
+      background: linear-gradient(135deg, #2c3e50 0%, #4ca1af 100%);
+      margin-bottom: 20px;
+      border-radius: 0 0 8px 8px;
+    }
+    .site-banner span {
+      margin: 20px;
+      padding: 8px 16px;
+      color: white;
+      background: rgba(0, 0, 0, 0.6);
+      font-size: 1.8rem;
+      font-weight: bold;
+      border-radius: 4px;
+    }
+    /* 导航栏 */
+    .site-nav {
+      display: flex;
+      gap: 25px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #e0e0e0;
+      margin-bottom: 30px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .site-nav a {
+      color: #527bbd;
+      text-decoration: none;
+      font-size: 1.05rem;
+      transition: color 0.2s;
+    }
+    .site-nav a:hover { color: #224b8d; text-decoration: underline; }
+    .site-nav a.active { font-weight: bold; color: #022b6d; border-bottom: 2px solid #022b6d; }
+    
+    /* 文本排版 */
+    h1 { font-size: 1.8rem; color: #2c3e50; margin-bottom: 15px; }
+    h2 { font-size: 1.4rem; color: #2c3e50; margin-top: 35px; margin-bottom: 15px; padding-bottom: 5px; border-bottom: 1px solid #ccc; }
+    p { margin-bottom: 15px; }
+    a { color: #224b8d; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    
+    /* 动态列表 */
+    .news-list { list-style-type: none; padding-left: 0; }
+    .news-list li { margin-bottom: 15px; padding-left: 20px; position: relative; }
+    .news-list li::before { content: "▸"; position: absolute; left: 0; color: #527bbd; font-weight: bold; }
+    .date { font-weight: bold; color: #555; font-family: -apple-system, sans-serif; font-size: 0.95rem; }
+    
+    /* 页脚 */
+    .site-footer {
+      margin-top: 50px;
+      padding-top: 15px;
+      border-top: 1px solid #e0e0e0;
+      color: #888;
+      font-size: 0.9rem;
+      text-align: center;
+      font-family: -apple-system, sans-serif;
+    }
+  </style>
 </head>
 <body>
 
-    <header>
-        <!-- Hu qingjian -->
-        <div class="avatar">化</div>
-        <!-- 👇 修改这里：你的姓名 -->
-        <h1>高分子材料研发工程师</h1>
-        <!-- 👇 修改这里：你的联系方式 -->
-        <p class="contact">📧 qjhu0215@163.com | 📱 130-1576-2861 | 📍 中国·莆田</p>
-    </header>
+  <!-- 1. 顶部横幅：修改你的名字 -->
+  <header>
+    <div class="site-banner">
+      <span>【你的姓名】的个人主页</span>
+    </div>
+    
+    <!-- 2. 导航栏：点击会平滑滚动到下方对应区域 -->
+    <nav class="site-nav">
+      <a href="#about" class="active">关于我</a>
+      <a href="#news">最新动态</a>
+      <a href="#experience">经历</a>
+      <a href="#skills">技能与兴趣</a>
+    </nav>
+  </header>
 
-    <section>
-        <h2>🎓 教育背景</h2>
-        <div class="item">
-            <!-- 👇 修改这里：你的学校和专业 -->
-            <div class="item-title">厦门大学 | 高分子化学与物理 | 硕士</div>
-            <div class="item-meta">2021.09 - 2024.06</div>
-            <p>主修课程：催化研究方法 固体表面化学 电极过程动力学 高等仪器分析</p>
-             <div class="item-title">福建农林大学 | 材料科学与工程（严家显创新班） | 学士</div>
-            <div class="item-meta">2017.09 - 2021.06</div>
-            <p>主修课程：普通化学 有机化学 分析化学 物理化学 高分子化学 高分子物理 金属材料 无机非金属材料 高分子材料 复合材料</p>
-        </div>
+  <main>
+    <!-- 3. 简介区域 -->
+    <section id="about">
+      <h1>你好，我是【你的姓名】 👋</h1>
+      <p>
+        我是一名<strong>高分子化学与物理专业</strong>的硕士毕业生，目前担任<strong>研发工程师</strong>。
+        我的研究和工作主要集中在：<strong>复合化学改性沥青在极端环境（高温、高湿、高盐、强紫外线）下的性能研究</strong>，以及光学薄膜涂层配方的开发。
+      </p>
+      <p>
+        📧 邮箱：<a href="mailto:your_email@example.com">your_email@example.com</a> 
+        · 📱 电话：【138-xxxx-xxxx】 
+        · 📍 地点：【福建·莆田 / 或你所在的城市】
+        · 📄 <a href="#">下载我的个人简历 (PDF)</a> <!-- 以后可以把 # 换成你上传的 PDF 链接 -->
+      </p>
     </section>
 
-    <section>
-        <h2>💼 工作/项目经历</h2>
-        <div class="item">
-            <!-- 👇 修改这里：你的工作经历 -->
-            <div class="item-title">XX新材料科技有限公司 | 研发工程师</div>
-            <div class="item-meta">202X.07 - 至今</div>
-            <p>1. 负责光学薄膜涂层配方开发与改性沥青研发工作。<br>2. 主导公司研发项目，优化硅氧烷改性沥青的低温性能。<br>3. 操作并维护多功能盐雾试验箱等精密仪器。</p>
-        </div>
+    <!-- 4. 最新动态 (非常适合展示近期的论文、项目进展或求职状态) -->
+    <section id="news">
+      <h2>📢 最新动态</h2>
+      <ul class="news-list">
+        <li>
+          <span class="date">2026年12月</span> — 正在积极规划并准备 QS 前 200 高校的出国留学深造申请，主攻材料科学方向。
+        </li>
+        <li>
+          <span class="date">2026年10月</span> — 成功优化了硅氧烷改性沥青的低温性能，深入研究了 KH560 硅烷偶联剂的水解条件及应用。
+        </li>
+        <li>
+          <span class="date">2026年08月</span> — 主导公司核心研发项目，独立完成多功能盐雾试验箱等精密仪器的性能评估与采购调研。
+        </li>
+        <li>
+          <span class="date">202X年06月</span> — 获得【XX大学】高分子化学与物理硕士学位，本科期间曾作为主要负责人参与项目并发表 2 篇 SCI 论文。
+        </li>
+      </ul>
     </section>
 
-    <section>
-        <h2>🛠 专业技能</h2>
-        <div class="skills">
-            <!-- 👇 修改这里：你的技能标签 -->
-            <span>高分子材料合成</span>
-            <span>改性沥青研发</span>
-            <span>硅烷偶联剂(KH560)应用</span>
-            <span>盐雾/紫外老化测试</span>
-            <span>SCI论文撰写</span>
-            <span>英文技术文档翻译</span>
-        </div>
+    <!-- 5. 核心经历 -->
+    <section id="experience">
+      <h2>💼 工作与科研经历</h2>
+      
+      <p><strong>【XX新材料科技有限公司】</strong> | 研发工程师 | <em>202X.07 - 至今</em></p>
+      <ul style="margin-left: 20px; margin-bottom: 25px;">
+        <li>负责光学薄膜涂层配方开发与改性沥青研发工作，主导公司核心研发项目。</li>
+        <li>负责英文技术文档的撰写与翻译（如优化埃克森美孚技术岗位的英文演讲稿）。</li>
+        <li>独立操作并维护多功能盐雾试验箱等精密仪器，完成材料耐久性评估。</li>
+      </ul>
+
+      <p><strong>【XX大学】</strong> | 高分子化学与物理 | 硕士研究生 | <em>201X.09 - 202X.06</em></p>
+      <ul style="margin-left: 20px;">
+        <li>研究方向：复合化学改性沥青在极端环境下的性能研究。</li>
+        <li>学术成果：具备扎实的独立研究和项目管理能力，发表 2 篇 SCI 论文。</li>
+      </ul>
     </section>
 
-    <section>
-        <h2>🌟 自我评价 / 其他兴趣</h2>
-        <p>具备扎实的材料科学背景与两年一线研发经验，擅长解决复杂环境下的材料耐久性问题。热爱家乡莆田，业余时间喜欢通过音乐创作和AI技术表达对生活的热爱。具备较强的英文技术文档撰写能力，正积极准备QS前200高校的留学深造计划。</p>
+    <!-- 6. 技能与兴趣 -->
+    <section id="skills">
+      <h2>🛠 专业技能与兴趣</h2>
+      <p>
+        <strong>专业技能：</strong>高分子材料合成与改性、沥青性能表征与测试、盐雾/紫外老化试验、SCI 论文撰写、中英技术文档翻译。
+      </p>
+      <p>
+        <strong>个人兴趣：</strong>业余时间热爱探索 AI 技术在音乐创作（歌词创作与人声演唱生成）与视频生成中的应用；对家乡莆田的地方文化有深厚情感，常通过文艺形式表达热爱。
+      </p>
     </section>
+  </main>
+
+  <!-- 7. 页脚 -->
+  <footer class="site-footer">
+    <p>最后更新：2026年12月 · 【你的姓名】 · 基于 GitHub Pages 构建</p>
+  </footer>
 
 </body>
 </html>
