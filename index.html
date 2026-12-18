@@ -3,167 +3,183 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>我的个人主页</title>
+  <meta name="description" content="这里是你的个人简介，会显示在搜索引擎结果中">
+  <title>[你的姓名] - 个人主页</title>
+  
   <style>
-    /* === 样式区域 (小白无需修改，保持原样即可) === */
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: Georgia, "Times New Roman", "PingFang SC", "Microsoft YaHei", serif;
-      color: #333;
-      background-color: #fcfcfc;
+    /* ================= CSS 样式区域 ================= */
+    /* 1. 全局基础设置 */
+    body.academic-site {
+      font-family: Georgia, "Times New Roman", serif; /* 使用衬线字体，显得专业、学术 */
+      color: #000;
+      background-color: #ffffff;
       line-height: 1.6;
-      width: 100%;
-      max-width: 850px;
-      margin: 0 auto;
-      padding: 0 20px 40px;
+      max-width: 960px; /* 限制最大宽度，防止在宽屏上文字拉得太长 */
+      min-width: 300px;
+      margin: 20px auto; /* 上下20px，左右自动居中 */
+      padding: 24px 40px;
+      box-sizing: border-box;
     }
-    /* 顶部横幅 */
+
+    /* 2. 顶部横幅 (Banner) */
     .site-banner {
-      min-height: 180px;
+      min-height: 150px;
       display: flex;
-      align-items: flex-end;
-      /* 默认使用优雅的蓝灰渐变背景。如果你有图片，可以把下面这行改成: background: url('你的图片链接') center/cover; */
-      background: linear-gradient(135deg, #2c3e50 0%, #4ca1af 100%);
-      margin-bottom: 20px;
-      border-radius: 0 0 8px 8px;
+      align-items: flex-end; /* 让名字靠在横幅底部 */
+      background-color: #2c3e50; /* 如果没有图片，显示深蓝色背景 */
+      /* background-image: url('你的背景图片链接.jpg'); */ /* 取消注释并填入链接可添加背景图 */
+      background-size: cover;
+      margin-bottom: 16px;
+      border-radius: 4px;
     }
     .site-banner span {
-      margin: 20px;
-      padding: 8px 16px;
+      margin: 16px;
+      padding: 6px 16px;
       color: white;
-      background: rgba(0, 0, 0, 0.6);
-      font-size: 1.8rem;
+      background: rgba(0, 0, 0, 0.6); /* 半透明黑色背景，让文字更清晰 */
+      font-size: 1.5rem;
       font-weight: bold;
       border-radius: 4px;
     }
-    /* 导航栏 */
+
+    /* 3. 导航栏 */
     .site-nav {
       display: flex;
-      gap: 25px;
+      flex-wrap: wrap;
+      gap: 18px; /* 菜单项之间的间距 */
       padding-bottom: 12px;
-      border-bottom: 2px solid #e0e0e0;
-      margin-bottom: 30px;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      border-bottom: 1px solid #aaaaaa;
+      margin-bottom: 20px;
     }
     .site-nav a {
       color: #527bbd;
       text-decoration: none;
       font-size: 1.05rem;
-      transition: color 0.2s;
     }
-    .site-nav a:hover { color: #224b8d; text-decoration: underline; }
-    .site-nav a.active { font-weight: bold; color: #022b6d; border-bottom: 2px solid #022b6d; }
+    .site-nav a:hover {
+      border-bottom: 1px gray dotted; /* 鼠标悬停时底部出现虚线 */
+    }
+    .site-nav a.current {
+      font-weight: bold;
+      color: #022b6d;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* 4. 标题与段落 */
+    h1 { font-size: 1.65rem; color: #527bbd; margin-top: 0.7em; margin-bottom: 0.3em; border-bottom: 1px solid #aaaaaa; padding-bottom: 0.2em; }
+    h2 { font-size: 1.25rem; color: #527bbd; margin-top: 1.2em; margin-bottom: 0.5em; border-bottom: 1px solid #aaaaaa; padding-bottom: 0.2em; }
+    p { margin-top: 0; margin-bottom: 0.8em; }
     
-    /* 文本排版 */
-    h1 { font-size: 1.8rem; color: #2c3e50; margin-bottom: 15px; }
-    h2 { font-size: 1.4rem; color: #2c3e50; margin-top: 35px; margin-bottom: 15px; padding-bottom: 5px; border-bottom: 1px solid #ccc; }
-    p { margin-bottom: 15px; }
+    /* 5. 链接样式 */
     a { color: #224b8d; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    
-    /* 动态列表 */
-    .news-list { list-style-type: none; padding-left: 0; }
-    .news-list li { margin-bottom: 15px; padding-left: 20px; position: relative; }
-    .news-list li::before { content: "▸"; position: absolute; left: 0; color: #527bbd; font-weight: bold; }
-    .date { font-weight: bold; color: #555; font-family: -apple-system, sans-serif; font-size: 0.95rem; }
-    
-    /* 页脚 */
+    a:hover { border-bottom: 1px gray dotted; }
+
+    /* 6. 新闻/经历列表 */
+    .news-list {
+      padding-left: 1.2em;
+      margin-top: 0.2em;
+      margin-bottom: 0.8em;
+    }
+    .news-list li {
+      margin-bottom: 12px;
+    }
+    .news-list time {
+      font-weight: bold;
+      color: #333;
+    }
+
+    /* 7. 页脚 */
     .site-footer {
-      margin-top: 50px;
-      padding-top: 15px;
-      border-top: 1px solid #e0e0e0;
-      color: #888;
-      font-size: 0.9rem;
-      text-align: center;
-      font-family: -apple-system, sans-serif;
+      margin-top: 40px;
+      padding-top: 12px;
+      border-top: 1px solid #aaaaaa;
+      color: #666;
+      font-size: 0.85rem;
+      text-align: right;
+    }
+
+    /* 8. 手机端自适应 (响应式设计) */
+    @media (max-width: 640px) {
+      body.academic-site {
+        width: 100%;
+        margin: 0;
+        padding: 16px;
+      }
+      .site-banner { min-height: 100px; }
+      .site-banner span { font-size: 1.2rem; margin: 12px; }
     }
   </style>
 </head>
-<body>
 
-  <!-- 1. 顶部横幅：修改你的名字 -->
+<body class="academic-site">
+
+  <!-- ================= HTML 结构区域 ================= -->
+  
+  <!-- 1. 头部区域 (Header) -->
   <header>
     <div class="site-banner">
-      <span>胡清鉴</span>
+      <span>[你的姓名 / Your Name]</span>
     </div>
     
-    <!-- 2. 导航栏：点击会平滑滚动到下方对应区域 -->
-    <nav class="site-nav">
-      <a href="#about" class="active">关于我</a>
-      <a href="#news">最新动态</a>
+    <!-- 导航菜单 -->
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="index.html" class="current">首页</a>
+      <a href="#about">关于我</a>
       <a href="#experience">经历</a>
-      <a href="#skills">技能与兴趣</a>
+      <a href="#skills">技能</a>
+      <!-- 如果你有单独的页面，可以写成 <a href="publications.html">出版物</a> -->
     </nav>
   </header>
 
-  <main>
-    <!-- 3. 简介区域 -->
-    <section id="about">
-      <h1>你好，我是胡清鉴 👋</h1>
-      <p>
-        我是一名<strong>高分子化学与物理专业</strong>的硕士毕业生，目前担任<strong>研发工程师</strong>。
-        我的研究和工作主要集中在：<strong>复合化学改性沥青在极端环境（高温、高湿、高盐、强紫外线）下的性能研究</strong>，以及光学薄膜涂层配方的开发。
-      </p>
-      <p>
-        📧 邮箱：<a href="mailto:your_email@example.com">qjhu0215@163.com</a> 
-        · 📱 电话：【130-1576-2861】 
-        · 📍 地点：【福建·莆田】
-        · 📄 <a href="#">下载我的个人简历 (PDF)</a> <!-- 以后可以把 # 换成你上传的 PDF 链接 -->
-      </p>
-    </section>
+  <!-- 2. 主要内容区域 (Main) -->
+  <main id="main-content">
+    
+    <h1>欢迎来到我的个人主页</h1>
+    
+    <p>
+      [你的最高学历/当前身份]，毕业于 [你的大学名称]。<br>
+      例如：高分子化学与物理硕士，拥有2年新材料研发工程师经验。
+    </p>
+    
+    <p>
+      我的研究/工作重点是：[用一句话概括你的核心方向，例如：复合化学改性沥青在极端环境下的性能研究与开发]。
+    </p>
+    
+    <p>
+      📧 邮箱：<a href="mailto:your.email@example.com">your.email@example.com</a> 
+      · 📄 <a href="#">下载我的个人简历 (PDF)</a>
+    </p>
 
-    <!-- 4. 最新动态 (非常适合展示近期的论文、项目进展或求职状态) -->
-    <section id="news">
-      <h2>📢 最新动态</h2>
+    <section id="experience">
+      <h2>📢 最新动态 / 经历</h2>
       <ul class="news-list">
         <li>
-          <span class="date">2026年12月</span> — 正在积极规划并准备 QS 前 200 高校的出国留学深造申请，主攻材料科学方向。
+          <time>2026年12月</time> — [最新动态1：例如，主导的XX研发项目顺利完成阶段性测试]。
         </li>
         <li>
-          <span class="date">2026年10月</span> — 成功优化了硅氧烷改性沥青的低温性能，深入研究了 KH560 硅烷偶联剂的水解条件及应用。
+          <time>2026年09月</time> — [最新动态2：例如，优化了硅氧烷改性沥青的低温性能，解决了XX技术难题]。
         </li>
         <li>
-          <span class="date">2026年08月</span> — 主导公司核心研发项目，独立完成多功能盐雾试验箱等精密仪器的性能评估与采购调研。
-        </li>
-        <li>
-          <span class="date">202X年06月</span> — 获得【XX大学】高分子化学与物理硕士学位，本科期间曾作为主要负责人参与项目并发表 2 篇 SCI 论文。
+          <time>202X年06月</time> — [最新动态3：例如，获得 XX 大学 高分子化学与物理 硕士学位]。
         </li>
       </ul>
     </section>
 
-    <!-- 5. 核心经历 -->
-    <section id="experience">
-      <h2>💼 工作与科研经历</h2>
-      
-      <p><strong>【XX新材料科技有限公司】</strong> | 研发工程师 | <em>202X.07 - 至今</em></p>
-      <ul style="margin-left: 20px; margin-bottom: 25px;">
-        <li>负责光学薄膜涂层配方开发与改性沥青研发工作，主导公司核心研发项目。</li>
-        <li>负责英文技术文档的撰写与翻译（如优化埃克森美孚技术岗位的英文演讲稿）。</li>
-        <li>独立操作并维护多功能盐雾试验箱等精密仪器，完成材料耐久性评估。</li>
-      </ul>
-
-      <p><strong>【XX大学】</strong> | 高分子化学与物理 | 硕士研究生 | <em>201X.09 - 202X.06</em></p>
-      <ul style="margin-left: 20px;">
-        <li>研究方向：复合化学改性沥青在极端环境下的性能研究。</li>
-        <li>学术成果：具备扎实的独立研究和项目管理能力，发表 2 篇 SCI 论文。</li>
-      </ul>
-    </section>
-
-    <!-- 6. 技能与兴趣 -->
     <section id="skills">
-      <h2>🛠 专业技能与兴趣</h2>
+      <h2>🔗 快速链接</h2>
       <p>
-        <strong>专业技能：</strong>高分子材料合成与改性、沥青性能表征与测试、盐雾/紫外老化试验、SCI 论文撰写、中英技术文档翻译。
-      </p>
-      <p>
-        <strong>个人兴趣：</strong>业余时间热爱探索 AI 技术在音乐创作（歌词创作与人声演唱生成）与视频生成中的应用；对家乡莆田的地方文化有深厚情感，常通过文艺形式表达热爱。
+        <a href="#">查看我的完整项目经历</a> · 
+        <a href="#">查看我的学术论文/专利列表</a> · 
+        <a href="https://github.com/你的用户名">我的 GitHub 主页</a>
       </p>
     </section>
+
   </main>
 
-  <!-- 7. 页脚 -->
+  <!-- 3. 页脚区域 (Footer) -->
   <footer class="site-footer">
-    <p>最后更新：2026年12月 · 【你的姓名】 · 基于 GitHub Pages 构建</p>
+    最后更新：<time>2026-12-18</time> · [你的姓名]
   </footer>
 
 </body>
